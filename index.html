@@ -14,8 +14,8 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://arthurtureck.dev.br/assets/img/painel-visao-geral.webp">
   <script>document.documentElement.classList.add("js")</script>
-  <link rel="stylesheet" href="style.css?v=5">
-  <script src="script.js?v=3" defer></script>
+  <link rel="stylesheet" href="style.css?v=6">
+  <script src="script.js?v=4" defer></script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -56,8 +56,8 @@
         <a class="pilha" href="demo/relatorio-mensal-sso.html?demo" aria-label="Abrir a demonstração do Relatório Mensal SSO">
           <span class="pilha-chao" aria-hidden="true"></span>
           <span class="pilha-cena">
-            <img class="folha f1" src="assets/img/ferramenta-juntar.webp" alt="" width="1200" height="806">
-            <img class="folha f2" src="assets/img/painel-visao-geral.webp" alt="Painel do Relatório Mensal SSO com dados fictícios" width="1200" height="806">
+            <img class="folha f1" src="assets/img/v7-brigada.webp" alt="" width="1200" height="750">
+            <img class="folha f2" src="assets/img/v7-painel.webp" alt="Painel do Relatório Mensal SSO com dados fictícios" width="1200" height="750">
             <span class="brilho b2" aria-hidden="true"></span>
             <img class="folha f3" src="assets/img/relatorio-semanal-dds.webp" alt="" width="510" height="1120">
             <span class="brilho b3" aria-hidden="true"></span>
@@ -77,19 +77,19 @@
         <article class="projeto projeto-destaque" data-revelar>
           <figure class="projeto-img">
             <div class="janela"><div class="janela-barra" aria-hidden="true"><i></i><i></i><i></i></div>
-            <img src="assets/img/painel-visao-geral.webp" alt="Painel do Relatório Mensal SSO com gráficos do ano, usando dados fictícios" width="1200" height="806" loading="lazy"></div>
+            <img src="assets/img/v7-painel.webp" alt="Painel do Relatório Mensal SSO com os indicadores do ano, usando dados fictícios" width="1200" height="750" loading="lazy"></div>
           </figure>
           <div class="projeto-texto">
             <p class="etiqueta">Projeto principal</p>
             <h3>Relatório Mensal SSO</h3>
-            <p>Monta os relatórios do mês de Permissões de Trabalho, DDS, Quase Acidentes e Melhorias de Segurança, e mostra um painel que lê as pastas da rede e se atualiza sozinho. É um único arquivo HTML: abre com dois cliques e nenhum documento sai do computador.</p>
+            <p>Começou montando os relatórios do mês de Permissões de Trabalho, DDS, Quase Acidentes e Melhorias. Hoje é o site do setor: reúne Plano de Ação, treinamentos, IPS, documentos legais, armários do vestiário e a brigada de emergência, tudo lido direto das pastas e planilhas da rede. A técnica de segurança e o almoxarifado usam no dia a dia. É um único arquivo HTML: abre com dois cliques e nenhum documento sai do computador.</p>
             <div class="barras" role="img" aria-label="Tempo por relatório: antes 25 minutos, agora 3 minutos">
               <div class="barra"><span class="rotulo">Antes</span><span class="trilho"><span class="enchimento antes" style="--v:1"></span></span><span class="valor">25 min</span></div>
               <div class="barra"><span class="rotulo">Agora</span><span class="trilho"><span class="enchimento agora" style="--v:.12"></span></span><span class="valor">3 min</span></div>
             </div>
             <p class="ganho">Cerca de 24 horas por ano devolvidas à equipe</p>
             <ul class="tags" aria-label="Tecnologias">
-              <li>JavaScript</li><li>pdf-lib</li><li>pdf.js</li><li>Tesseract.js (OCR)</li><li>Playwright</li>
+              <li>JavaScript</li><li>pdf-lib</li><li>pdf.js</li><li>SheetJS (Excel)</li><li>Tesseract.js (OCR)</li><li>Playwright</li>
             </ul>
             <div class="links-projeto">
               <a class="link-seta" href="demo/relatorio-mensal-sso.html?demo">Abrir a demonstração</a>
@@ -100,12 +100,12 @@
 
         <div class="galeria">
           <figure data-revelar>
-            <img src="assets/img/ferramenta-juntar.webp" alt="Ferramenta Juntar e classificar, com dados fictícios" width="1200" height="806" loading="lazy">
-            <figcaption>Juntar e classificar: junta a 1ª página de cada PDF do mês e confere a numeração.</figcaption>
+            <img src="assets/img/v7-plano.webp" alt="Painel do Plano de Ação com ações concluídas, no prazo e atrasadas, com dados fictícios" width="1200" height="750" loading="lazy">
+            <figcaption>Plano de Ação: concluídas, no prazo e atrasadas, previsto × realizado e status por responsável.</figcaption>
           </figure>
           <figure data-revelar>
-            <img src="assets/img/painel-quase-acidentes.webp" alt="Painel de Quase Acidentes por mês e gravidade, com dados fictícios" width="1200" height="806" loading="lazy">
-            <figcaption>Painel de Quase Acidentes: por mês, dia da semana, gravidade e local.</figcaption>
+            <img src="assets/img/v7-brigada.webp" alt="Área da Brigada de Emergência com brigadistas, treinamentos e hidrantes, com dados fictícios" width="1200" height="750" loading="lazy">
+            <figcaption>Brigada: funções, treinamentos vencendo, crachás com foto, simulados e a limpeza dos hidrantes num mapa.</figcaption>
           </figure>
         </div>
 
@@ -146,8 +146,8 @@
           <article class="cartao" data-revelar>
             <div class="cartao-corpo">
               <p class="etiqueta">Módulo do Relatório SSO</p>
-              <h3>Controles: armários e hidrantes</h3>
-              <p>Armários do vestiário: a planilha do almoxarifado continua sendo a fonte, e o site mostra quem está em cada um, imprime as etiquetas e não grava enquanto alguém está com o Excel aberto. Hidrantes: mapa clicável da unidade com a dupla da brigada de cada ponto e a limpeza de cada mês.</p>
+              <h3>Controles: armários e brigada</h3>
+              <p>Armários do vestiário: a planilha do almoxarifado continua sendo a fonte, e o site mostra quem está em cada um, imprime as etiquetas e não grava enquanto alguém está com o Excel aberto. Brigada: brigadistas, treinamentos vencendo, simulados e a limpeza mensal dos hidrantes num mapa clicável. O modelo de crachá dos brigadistas que desenhei virou o oficial da unidade.</p>
               <p class="numero-cartao"><strong>92 armários</strong> · 11 pontos de limpeza x 12 meses</p>
               <ul class="tags"><li>JavaScript</li><li>Excel (leitura e gravação)</li><li>SVG</li></ul>
             </div>
@@ -170,6 +170,27 @@
               <p>Um script lê a planilha de treinamentos e gera um dashboard em Excel com o que está vencido ou perto de vencer. Outro junta a 1ª página das PTs do mês num PDF com índice para o envio mensal.</p>
               <p class="numero-cartao"><strong>Em medição</strong></p>
               <ul class="tags"><li>Python</li><li>pandas</li><li>openpyxl</li><li>PDF</li></ul>
+            </div>
+          </article>
+
+          <article class="cartao" data-revelar>
+            <div class="cartao-corpo">
+              <p class="etiqueta">Módulo do Relatório SSO</p>
+              <h3>Explorar SEG</h3>
+              <p>Navegar e buscar qualquer arquivo da pasta inteira do setor sem sair do site: árvore de pastas, atalhos, favoritos, o que chegou por último e busca sem acento ("nr 35 turma"). Tem um pente fino que aponta o que está há 2 anos sem ninguém mexer.</p>
+              <p class="numero-cartao"><strong>Só lê</strong> · nunca grava, move ou apaga nada</p>
+              <a class="link-seta" href="demo/relatorio-mensal-sso.html?demo#explorar">Testar na demonstração</a>
+              <ul class="tags"><li>JavaScript</li><li>File System Access API</li></ul>
+            </div>
+          </article>
+
+          <article class="cartao" data-revelar>
+            <div class="cartao-corpo">
+              <p class="etiqueta">Gestão visual da operação</p>
+              <h3>Quadros de roteiro</h3>
+              <p>Roteiro das duplas da lança (carga e descarga), feito a partir do rascunho do operador. A versão A4 foi aprovada pela chefia e vai virar um quadro grande no estilo Kanban. A técnica gostou e pediu outro, para o revezamento das duplas da balança.</p>
+              <p class="numero-cartao"><strong>Aprovado</strong> pela chefia · segundo quadro a pedido</p>
+              <ul class="tags"><li>Design</li><li>Gestão visual</li></ul>
             </div>
           </article>
 
