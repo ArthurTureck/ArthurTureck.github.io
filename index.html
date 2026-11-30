@@ -1,262 +1,355 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
+<!doctype html>
+<html lang="pt-BR" data-type="software" data-radius="soft" data-ground="sage" data-buttons="pill" data-motion>
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Arthur Tureck · Automação e dados para Segurança do Trabalho</title>
-  <meta name="description" content="Automatizo rotinas de Segurança do Trabalho com Python e JavaScript. Cerca de 40 horas por ano devolvidas ao setor, com números conservadores.">
-  <meta name="theme-color" content="#0A1F1A">
-  <link rel="canonical" href="https://arthurtureck.dev.br/">
-  <link rel="icon" href="assets/avatar.svg" type="image/svg+xml">
-  <meta property="og:title" content="Arthur Tureck · Automação e dados para Segurança do Trabalho">
-  <meta property="og:description" content="Ferramentas que tiram horas de trabalho manual da rotina de SSO, com o antes e o depois medidos.">
-  <meta property="og:url" content="https://arthurtureck.dev.br/">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="https://arthurtureck.dev.br/assets/img/painel-visao-geral.webp">
-  <script>document.documentElement.classList.add("js")</script>
-  <link rel="stylesheet" href="style.css?v=6">
-  <script src="script.js?v=4" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arthur Tureck: automação e dados para Segurança do Trabalho</title>
+<meta name="description" content="Ferramentas em Python e JavaScript que tiram horas de trabalho manual da rotina de Segurança do Trabalho, com o antes e o depois medidos.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Arthur Tureck: automação e dados para Segurança do Trabalho">
+<meta property="og:description" content="Cerca de 40 horas por ano devolvidas ao setor de SSO, com números conservadores.">
+<meta property="og:image" content="https://arthurtureck.dev.br/share.jpg">
+<meta property="og:url" content="https://arthurtureck.dev.br/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0f1f10">
+<link rel="canonical" href="https://arthurtureck.dev.br/">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Instrument Sans"; src: url("fonts/instrument-sans.woff2") format("woff2-variations"); font-weight: 400 700; font-stretch: 75% 100%; font-display: swap; }
+@font-face { font-family: "DM Mono"; src: url("fonts/dm-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "DM Mono"; src: url("fonts/dm-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+</style>
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #0f1f10; --p-surface: #162a17; --p-ink: #ffffff; --p-muted: #9aa39a;
+  --p-accent: #c6f19d; --p-accent-ink: #0f1f10; --p-action: #c6f19d; --p-action-ink: #0f1f10;
+  --p-inv-bg: #ffffff; --p-inv-surface: #ecedec; --p-inv-ink: #0f1f10; --p-inv-muted: #606c60;
+  --p-inv-accent: #0f1f10; --p-inv-accent-ink: #ffffff; --p-inv-action: #0f1f10; --p-inv-action-ink: #ffffff;
+  --font-display: "Instrument Sans", system-ui, sans-serif;
+  --font-text: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.028em;
+  --display-tracking-xl: -0.036em;
+  --display-stretch: 96%;
+  --ly-scale: 1.04;
+}
+</style>
+<link rel="stylesheet" href="assets/layout/demo.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/counter-rolls/moment.js">
+<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
+<style>
+/* the hero's art: the dark green ground lit from one corner, the tool's own window cut by the frame's right and bottom */
+.hero__art { background:
+    radial-gradient(70% 60% at 18% 12%, color-mix(in oklab, var(--p-accent) 22%, var(--p-surface)), transparent 70%),
+    radial-gradient(60% 50% at 90% 100%, color-mix(in oklab, var(--p-surface) 70%, #2f5a31), transparent 70%),
+    var(--p-surface); }
+.hero__art > .ly-piece--main { background: #fff; overflow: hidden; }
+.hero__art > .ly-piece--main img { display: block; width: 100%; height: 640px; object-fit: cover; object-position: top left; }
+@media (max-width: 639px) { .hero__art > .ly-piece--main img { height: 300px; } }
+.numeros { grid-template-columns: repeat(5, minmax(0, 1fr)); } .numeros > .stat:nth-child(odd) { grid-column: span 2; } .numeros > .stat:nth-child(even) { grid-column: span 3; } .numeros { padding-block: var(--s-5); border-block: 1px solid var(--line); }
+.numeros .t-stat { font-size: clamp(32px, 1.6vw + 18px, 44px); }
+.hero__art > .ly-piece--note { left: var(--s-6); bottom: var(--s-6); width: 300px; z-index: 2; }
+.d-note__line { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 13px; color: #3d4247; border-top: 1px solid rgb(0 0 0 / .06); }
+.d-note__line:first-of-type { border-top: 0; }
+.d-note__line i { width: 18px; height: 18px; border-radius: 50%; flex: none; display: grid; place-items: center; background: #e7f4ec; color: #17673f; font-style: normal; font-size: 13px; font-weight: 700; }
+.d-note__line b { font-weight: 500; color: #16181a; }
+.hero__proof { font-size: var(--t-small); color: var(--muted); }
+@media (max-width: 1023px) { .hero__art > .ly-piece--note { left: var(--s-4); bottom: var(--s-4); width: 270px; } }
+/* screenshots of the tools in their panels: the top of the screen, never squeezed */
+.panel > .frame__img { object-fit: cover; object-position: top left; }
+#modulos .panel { --p-h: 236px; }
+@media (max-width: 639px) { #modulos .panel { --p-h: 180px; } }
+.shot { border-radius: var(--r-lg); overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 30px 60px -30px rgb(0 0 0 / .6); }
+.shot img { display: block; width: 100%; height: auto; }
+#python .panel { --p-h: 420px; }
+.mo-pc__visual img { object-fit: cover; object-position: top left; }
+
+/* the Python mock and the avatar: a card on the lit green ground, like the hero */
+.mock { display: grid; place-items: center; padding: var(--s-6); background:
+    radial-gradient(70% 60% at 18% 12%, color-mix(in oklab, var(--p-accent) 22%, var(--p-surface)), transparent 70%),
+    var(--p-surface); }
+.mock > .d-card { width: min(100%, 400px); }
+#sobre .mock--avatar { --p-h: 220px; }
+.mock--avatar img { width: 140px; height: 140px; border-radius: 50%; }
+#sobre h3 { font-size: 18px; font-weight: 560; line-height: 26px; letter-spacing: -0.012em; }
+.hero__proof { color: var(--ink); }
+.numeros { column-gap: var(--gutter); }
+@media (max-width: 639px) {
+  .numeros { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .numeros > .stat:nth-child(n) { grid-column: span 6; }
+  .hero__art > .ly-piece--main img { height: 260px; }
+  .hero .hero__art { min-height: 150px; margin-top: var(--s-5); }
+  #modulos .card--open { grid-column: span 6; }
+  #modulos .panel { --p-h: 120px; }
+  .close__word { line-height: 1; }
+}
+@media (max-width: 379px) { .nav.nav--centre:not(.is-open) .nav__actions { display: none; } .nav.nav--centre:not(.is-open) .nav__bar > .nav__toggle { margin-left: auto; } }
+.close__word { line-height: 1; }
+</style>
 </head>
 <body>
-  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-  <div class="progresso" aria-hidden="true"><span></span></div>
-
-  <header class="topo">
-    <div class="largura topo-linha">
-      <a class="marca" href="#inicio" aria-label="Início">
-        <img src="assets/avatar.svg" alt="" width="36" height="36">
-        <span>Arthur Tureck</span>
-      </a>
-      <nav aria-label="Principal">
-        <a href="#projetos">Projetos</a>
-        <a href="#como">Como trabalho</a>
-        <a href="#sobre">Sobre</a>
-        <a class="botao botao-pequeno" href="#contato">Contato</a>
-      </nav>
+<!-- type: software (site-kind software: o que se mostra é software feito pelo Arthur, para quem contrata)
+     deal: hero collage, nav nav-centre, close close-word, footer footer-columns, rhythm space, buttons pill, mark initial,
+     palette forest-pale-lime (o verde-escuro conversa com o verde da Copa e o limão marca o resultado, como um "ok" numa planilha),
+     type instrument, grounds: lit ground só no hero
+     moments: counter-rolls (#numeros), pinned-chapters (#metodo) -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Pular para o conteúdo</a>
+    <a class="nav__logo" href="#top"><span class="mark mark--initial" aria-hidden="true">A</span>Arthur Tureck</a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item">
+        <a class="nav__link" href="#relatorio">Projetos <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Site do setor</p>
+              <a href="#relatorio">Relatório Mensal SSO<span>O site que o setor usa</span></a>
+              <a href="#modulos">Módulos<span>Plano de Ação, brigada, armários</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Python</p>
+              <a href="#python">Scripts de entrega única<span>PGR, prontuários, treinamentos</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#modulos">Módulos</a></div>
+      <div class="nav__item"><a class="nav__link" href="#metodo">Método</a></div>
+      <div class="nav__item"><a class="nav__link" href="#sobre">Sobre</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="demo/relatorio-mensal-sso.html?demo">Ver a demo</a>
     </div>
-  </header>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
 
-  <main id="conteudo">
-    <section class="hero" id="inicio">
-      <div class="largura hero-grade">
-        <div class="hero-texto">
-          <p class="sobretitulo">Automação e dados para Segurança do Trabalho</p>
-          <h1>Transformo rotina manual em ferramenta que a equipe usa <span class="destaque">sozinha</span>.</h1>
-          <p class="lead">Trabalho na Segurança do Trabalho de uma distribuidora de GLP em Cascavel (PR). Meço quanto tempo cada tarefa leva, construo a ferramenta e registro o antes e o depois.</p>
-          <div class="acoes">
-            <a class="botao" href="#projetos">Ver projetos</a>
-            <a class="botao botao-fantasma" href="assets/Curriculo-Arthur-Tureck.pdf" download>Baixar currículo</a>
-          </div>
-          <ul class="numeros" aria-label="Impacto em números">
-            <li><strong>~<span data-contar="40">40</span> h</strong><span>por ano devolvidas ao setor</span></li>
-            <li><strong>−<span data-contar="88">88</span>%</strong><span>no tempo do relatório mensal</span></li>
-            <li><strong><span data-contar="5">5</span></strong><span>ferramentas em uso no setor</span></li>
-          </ul>
-        </div>
-        <a class="pilha" href="demo/relatorio-mensal-sso.html?demo" aria-label="Abrir a demonstração do Relatório Mensal SSO">
-          <span class="pilha-chao" aria-hidden="true"></span>
-          <span class="pilha-cena">
-            <img class="folha f1" src="assets/img/v7-brigada.webp" alt="" width="1200" height="750">
-            <img class="folha f2" src="assets/img/v7-painel.webp" alt="Painel do Relatório Mensal SSO com dados fictícios" width="1200" height="750">
-            <span class="brilho b2" aria-hidden="true"></span>
-            <img class="folha f3" src="assets/img/relatorio-semanal-dds.webp" alt="" width="510" height="1120">
-            <span class="brilho b3" aria-hidden="true"></span>
-          </span>
-          <span class="pilha-selo">Abrir a demonstração</span>
-        </a>
+<main id="top">
+  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">Automação para Segurança do Trabalho</h1>
+        <p class="hero__lead">Sou o Arthur. Meço o tempo de cada tarefa do setor, construo a ferramenta e registro o antes e o depois: 40 horas por ano voltaram para a equipe.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="demo/relatorio-mensal-sso.html?demo">Abrir a demonstração<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="Curriculo-Arthur-Tureck.pdf" download>Baixar o currículo</a></div>
+        <p class="hero__proof">Usado todo dia pela técnica de segurança e pelo almoxarifado de uma distribuidora de GLP em Cascavel (PR).</p>
       </div>
-      <a class="rolar" href="#projetos" aria-label="Ir para os projetos"><span></span></a>
-    </section>
+      <div class="hero__art span-6 start-7" role="img" aria-label="O painel do Relatório Mensal SSO com dados fictícios, e o relatório do mês pronto em 3 minutos">
+        <div class="ly-piece ly-piece--main d-win" aria-hidden="true">
+          <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>Relatório Mensal SSO · demonstração</span></div>
+          <img src="img/v7-painel.webp" alt="" width="1200" height="750" fetchpriority="high">
+        </div>
+        <div class="ly-piece ly-piece--note d-card" aria-hidden="true" data-ly-steps="700">
+          <div class="d-card__row"><h5>Relatório de outubro</h5><span class="d-chip" data-step data-step-at="4">Pronto</span></div>
+          <div class="d-note__line" data-step><i>✓</i><span><b>48 PTs</b> e 21 DDS lidos da rede</span></div>
+          <div class="d-note__line" data-step><i>✓</i><span>Gráficos do mês montados</span></div>
+          <div class="d-note__line" data-step><i>✓</i><span>PDF em <b>3 min</b>, antes 25</span></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
 
-    <section class="secao" id="projetos" aria-labelledby="t-projetos">
-      <div class="largura">
-        <p class="sobretitulo" data-revelar>Projetos</p>
-        <h2 id="t-projetos" data-revelar>O que já está rodando</h2>
-        <p class="secao-lead" data-revelar>Cada projeto nasceu de uma tarefa real da rotina. As imagens e os testes usam dados fictícios.</p>
+  <section class="section" id="relatorio" style="--hm: 2" aria-labelledby="relatorio-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 stack-4">
+        <div class="section-head">
+          <h2 id="relatorio-h">Relatório Mensal SSO</h2>
+          <p>Começou montando o relatório do mês de PTs, DDS, quase acidentes e melhorias. Hoje é o site do setor: Plano de Ação, treinamentos, IPS, armários e brigada, lidos direto das planilhas da rede. É um único arquivo HTML, e nenhum documento sai do computador.</p>
+        </div>
+        <div class="stats numeros" id="numeros" data-moment="counter-rolls" aria-label="O antes e o depois, em números">
+          <div class="stat"><p class="t-stat">40 h</p><p class="t-small muted">por ano devolvidas à equipe</p></div>
+          <div class="stat"><p class="t-stat">88%</p><p class="t-small muted">a menos no relatório do mês</p></div>
+          <div class="stat"><p class="t-stat">759</p><p class="t-small muted">documentos no prontuário certo</p></div>
+          <div class="stat"><p class="t-stat">5</p><p class="t-small muted">ferramentas em uso no setor</p></div>
+        </div>
+        <div class="btn-row"><a class="btn btn--primary" href="demo/relatorio-mensal-sso.html?demo">Abrir a demonstração</a><a class="btn btn--secondary" href="https://github.com/ArthurTureck/relatorio-mensal-sso" rel="noopener">Ver o código no GitHub</a></div>
+      </div>
+      <a class="shot span-6 start-7" href="demo/relatorio-mensal-sso.html?demo"><img src="img/painel-visao-geral.webp" alt="Visão geral do Relatório Mensal SSO com os indicadores do ano, dados fictícios" width="1200" height="806" loading="lazy"></a>
+    </div>
 
-        <article class="projeto projeto-destaque" data-revelar>
-          <figure class="projeto-img">
-            <div class="janela"><div class="janela-barra" aria-hidden="true"><i></i><i></i><i></i></div>
-            <img src="assets/img/v7-painel.webp" alt="Painel do Relatório Mensal SSO com os indicadores do ano, usando dados fictícios" width="1200" height="750" loading="lazy"></div>
-          </figure>
-          <div class="projeto-texto">
-            <p class="etiqueta">Projeto principal</p>
-            <h3>Relatório Mensal SSO</h3>
-            <p>Começou montando os relatórios do mês de Permissões de Trabalho, DDS, Quase Acidentes e Melhorias. Hoje é o site do setor: reúne Plano de Ação, treinamentos, IPS, documentos legais, armários do vestiário e a brigada de emergência, tudo lido direto das pastas e planilhas da rede. A técnica de segurança e o almoxarifado usam no dia a dia. É um único arquivo HTML: abre com dois cliques e nenhum documento sai do computador.</p>
-            <div class="barras" role="img" aria-label="Tempo por relatório: antes 25 minutos, agora 3 minutos">
-              <div class="barra"><span class="rotulo">Antes</span><span class="trilho"><span class="enchimento antes" style="--v:1"></span></span><span class="valor">25 min</span></div>
-              <div class="barra"><span class="rotulo">Agora</span><span class="trilho"><span class="enchimento agora" style="--v:.12"></span></span><span class="valor">3 min</span></div>
-            </div>
-            <p class="ganho">Cerca de 24 horas por ano devolvidas à equipe</p>
-            <ul class="tags" aria-label="Tecnologias">
-              <li>JavaScript</li><li>pdf-lib</li><li>pdf.js</li><li>SheetJS (Excel)</li><li>Tesseract.js (OCR)</li><li>Playwright</li>
-            </ul>
-            <div class="links-projeto">
-              <a class="link-seta" href="demo/relatorio-mensal-sso.html?demo">Abrir a demonstração</a>
-              <a class="link-seta" href="https://github.com/ArthurTureck/relatorio-mensal-sso" rel="noopener">Ver código no GitHub</a>
-            </div>
-          </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="modulos" style="--hm: 2" aria-labelledby="modulos-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="modulos-h">Os módulos do site. <span class="muted">Cada um nasceu de uma tarefa da rotina.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-4">
+            <h3>Plano de Ação</h3>
+            <p>Concluídas, no prazo e atrasadas, previsto contra realizado, por responsável.</p>
+            <div class="panel"><img class="frame__img" src="img/v7-plano.webp" alt="Painel do Plano de Ação com ações por situação, dados fictícios" width="1200" height="750" loading="lazy"></div>
+          </article>
+          <article class="card card--row card--open span-4">
+            <h3>Brigada de emergência</h3>
+            <p>Treinamentos vencendo, crachás com foto, simulados e os hidrantes num mapa.</p>
+            <div class="panel"><img class="frame__img" src="img/v7-brigada.webp" alt="Quadro da brigada com brigadistas por função, dados fictícios" width="1200" height="750" loading="lazy"></div>
+          </article>
+          <article class="card card--row card--open span-4">
+            <h3>Armários do vestiário</h3>
+            <p>92 armários: quem está em cada um, etiquetas e trava com o Excel aberto.</p>
+            <div class="panel"><img class="frame__img" src="img/v7-armarios.webp" alt="Mapa dos armários do vestiário, dados fictícios" width="1200" height="750" loading="lazy"></div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-4">
+          <h3>Explorar SEG</h3>
+          <p>Busca sem acento na pasta inteira do setor. Só lê, nunca apaga nada.</p>
+          <div class="panel"><img class="frame__img" src="img/v7-explorar.webp" alt="Árvore de pastas e busca do Explorar SEG, dados fictícios" width="1200" height="750" loading="lazy"></div>
         </article>
+        <article class="card card--row card--open span-4">
+          <h3>Relatório semanal de DDS</h3>
+          <p>Saía de uma tabela no Word. Agora leva 5 minutos, antes 20.</p>
+          <div class="panel"><img class="frame__img" src="img/relatorio-semanal-dds.webp" alt="Relatório semanal de DDS pronto para o e-mail, dados fictícios" width="510" height="1120" loading="lazy"></div>
+        </article>
+        <article class="card card--row card--open span-4">
+          <h3>Painel de quase acidentes</h3>
+          <p>Lê as planilhas e mostra o mês ou o ano em tela cheia para a chefia.</p>
+          <div class="panel"><img class="frame__img" src="img/painel-quase-acidentes.webp" alt="Painel de quase acidentes por mês, dados fictícios" width="1200" height="806" loading="lazy"></div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-        <div class="galeria">
-          <figure data-revelar>
-            <img src="assets/img/v7-plano.webp" alt="Painel do Plano de Ação com ações concluídas, no prazo e atrasadas, com dados fictícios" width="1200" height="750" loading="lazy">
-            <figcaption>Plano de Ação: concluídas, no prazo e atrasadas, previsto × realizado e status por responsável.</figcaption>
-          </figure>
-          <figure data-revelar>
-            <img src="assets/img/v7-brigada.webp" alt="Área da Brigada de Emergência com brigadistas, treinamentos e hidrantes, com dados fictícios" width="1200" height="750" loading="lazy">
-            <figcaption>Brigada: funções, treinamentos vencendo, crachás com foto, simulados e a limpeza dos hidrantes num mapa.</figcaption>
-          </figure>
+  <section class="section" id="python" aria-labelledby="python-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6 stack-4">
+        <div class="section-head">
+          <h2 id="python-h">Scripts em Python</h2>
+          <p>Entregas únicas, para quando a tarefa é grande demais para fazer à mão.</p>
         </div>
-
-        <h3 class="subtitulo-cartoes" data-revelar>Outros projetos</h3>
-
-        <div class="cartoes">
-          <article class="cartao" data-revelar>
-            <div class="cartao-corpo">
-              <p class="etiqueta">Módulo do Relatório SSO</p>
-              <h3>Relatório semanal de DDS</h3>
-              <p>Substituiu a tabela montada no Word toda semana. Data, palestrante e tema saem do nome dos arquivos, e o relatório sai pronto em PDF ou para colar no e-mail.</p>
-              <p class="numero-cartao"><strong>20 → 5 min</strong> por semana · ~12 h/ano</p>
-              <a class="link-seta" href="demo/relatorio-mensal-sso.html?demo">Testar na demonstração</a>
-              <ul class="tags"><li>JavaScript</li><li>PDF</li></ul>
-            </div>
-          </article>
-
-          <article class="cartao" data-revelar>
-            <div class="cartao-corpo">
-              <p class="etiqueta">Módulo do Relatório SSO</p>
-              <h3>Painel de indicadores (IPS)</h3>
-              <p>Antes, os gráficos para a chefia eram prints recortados da planilha de cada mês. Agora o painel lê as planilhas e mostra o mês ou o ano inteiro em tela cheia.</p>
-              <p class="numero-cartao"><strong>20 → 3 min</strong> por mês · estimado</p>
-              <ul class="tags"><li>JavaScript</li><li>Leitura de Excel</li><li>SVG</li></ul>
-            </div>
-          </article>
-
-          <article class="cartao" data-revelar>
-            <div class="cartao-corpo">
-              <p class="etiqueta">Python · entrega única</p>
-              <h3>Análise de Risco anual a partir do PGR</h3>
-              <p>Um script lê as tabelas de inventário de riscos do PGR da unidade, converte a escala de probabilidade e gravidade para o modelo corporativo e preenche uma aba por grupo de exposição, com listas suspensas e fórmulas. Na conferência, apontou 3 inconsistências no próprio PGR.</p>
-              <p class="numero-cartao"><strong>Meses → uma tarde</strong> · 14 grupos, 187 cenários de risco</p>
-              <ul class="tags"><li>Python</li><li>Leitura de PDF</li><li>openpyxl</li></ul>
-            </div>
-          </article>
-
-          <article class="cartao" data-revelar>
-            <div class="cartao-corpo">
-              <p class="etiqueta">Módulo do Relatório SSO</p>
-              <h3>Controles: armários e brigada</h3>
-              <p>Armários do vestiário: a planilha do almoxarifado continua sendo a fonte, e o site mostra quem está em cada um, imprime as etiquetas e não grava enquanto alguém está com o Excel aberto. Brigada: brigadistas, treinamentos vencendo, simulados e a limpeza mensal dos hidrantes num mapa clicável. O modelo de crachá dos brigadistas que desenhei virou o oficial da unidade.</p>
-              <p class="numero-cartao"><strong>92 armários</strong> · 11 pontos de limpeza x 12 meses</p>
-              <ul class="tags"><li>JavaScript</li><li>Excel (leitura e gravação)</li><li>SVG</li></ul>
-            </div>
-          </article>
-
-          <article class="cartao" data-revelar>
-            <div class="cartao-corpo">
-              <p class="etiqueta">Python · entrega única</p>
-              <h3>Organização dos prontuários</h3>
-              <p>Documentos de cada funcionário espalhados em várias pastas da rede (certificados, ASOs, integração, brigada) foram copiados para o prontuário certo, cruzando com a listagem oficial. Nada foi apagado, e os casos de nome duplicado foram conferidos um a um.</p>
-              <p class="numero-cartao"><strong>759 documentos</strong> · mais de 12 h de trabalho manual</p>
-              <ul class="tags"><li>Python</li><li>Arquivos e pastas</li><li>Conferência de dados</li></ul>
-            </div>
-          </article>
-
-          <article class="cartao" data-revelar>
-            <div class="cartao-corpo">
-              <p class="etiqueta">Python</p>
-              <h3>Treinamentos NR e Juntar PTs</h3>
-              <p>Um script lê a planilha de treinamentos e gera um dashboard em Excel com o que está vencido ou perto de vencer. Outro junta a 1ª página das PTs do mês num PDF com índice para o envio mensal.</p>
-              <p class="numero-cartao"><strong>Em medição</strong></p>
-              <ul class="tags"><li>Python</li><li>pandas</li><li>openpyxl</li><li>PDF</li></ul>
-            </div>
-          </article>
-
-          <article class="cartao" data-revelar>
-            <div class="cartao-corpo">
-              <p class="etiqueta">Módulo do Relatório SSO</p>
-              <h3>Explorar SEG</h3>
-              <p>Navegar e buscar qualquer arquivo da pasta inteira do setor sem sair do site: árvore de pastas, atalhos, favoritos, o que chegou por último e busca sem acento ("nr 35 turma"). Tem um pente fino que aponta o que está há 2 anos sem ninguém mexer.</p>
-              <p class="numero-cartao"><strong>Só lê</strong> · nunca grava, move ou apaga nada</p>
-              <a class="link-seta" href="demo/relatorio-mensal-sso.html?demo#explorar">Testar na demonstração</a>
-              <ul class="tags"><li>JavaScript</li><li>File System Access API</li></ul>
-            </div>
-          </article>
-
-          <article class="cartao" data-revelar>
-            <div class="cartao-corpo">
-              <p class="etiqueta">Gestão visual da operação</p>
-              <h3>Quadros de roteiro</h3>
-              <p>Roteiro das duplas da lança (carga e descarga), feito a partir do rascunho do operador. A versão A4 foi aprovada pela chefia e vai virar um quadro grande no estilo Kanban. A técnica gostou e pediu outro, para o revezamento das duplas da balança.</p>
-              <p class="numero-cartao"><strong>Aprovado</strong> pela chefia · segundo quadro a pedido</p>
-              <ul class="tags"><li>Design</li><li>Gestão visual</li></ul>
-            </div>
-          </article>
-
-          <article class="cartao cartao-largo" data-revelar>
-            <div class="cartao-corpo">
-              <p class="etiqueta">Projeto de curso · ESPRO</p>
-              <h3>Pet Coffee · Central da Turma</h3>
-              <p>Painel da empresa fictícia do projeto Gestores do Futuro: planos de ação de cada setor, indicadores e o roteiro das aulas da turma.</p>
-              <a class="link-seta" href="https://petcoffee.arthurtureck.dev.br/">Abrir o painel</a>
-              <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-            </div>
-          </article>
+        <ul class="rows">
+          <li><span class="rows__name">Análise de Risco a partir do PGR</span><p class="t-small muted">14 grupos, 187 cenários; achou 3 inconsistências no próprio PGR</p><span class="rows__value">1 tarde</span></li>
+          <li><span class="rows__name">Prontuários dos funcionários</span><p class="t-small muted">Cruzados com a listagem oficial, nada apagado</p><span class="rows__value">759 docs</span></li>
+          <li><span class="rows__name">Treinamentos NR vencidos</span><p class="t-small muted">Dashboard em Excel do que vence primeiro</p><span class="rows__value">Excel</span></li>
+          <li><span class="rows__name">Juntar PTs do mês</span><p class="t-small muted">A 1ª página de cada PT num PDF com índice</p><span class="rows__value">PDF</span></li>
+          <li><span class="rows__name">Fichas de pausas ergonômicas</span><p class="t-small muted">NR-17: uma ficha por colaborador, todo mês, já com o nome</p><span class="rows__value">PDF</span></li>
+        </ul>
+      </div>
+      <div class="span-6 start-7">
+        <div class="panel mock" role="img" aria-label="O PGR em PDF entra no script, que preenche as 14 abas da Análise de Risco e aponta 3 inconsistências">
+          <div class="d-card" aria-hidden="true">
+            <div class="d-card__row"><h5>Análise de Risco · PGR</h5><span class="d-chip">Pronto</span></div>
+            <div class="d-note__line"><i>✓</i><span>PGR da unidade lido do <b>PDF</b></span></div>
+            <div class="d-note__line"><i>✓</i><span><b>14 abas</b> preenchidas, 187 cenários</span></div>
+            <div class="d-note__line"><i>✓</i><span><b>3 inconsistências</b> achadas no PGR</span></div>
+            <div class="d-note__line"><i>✓</i><span>Listas e fórmulas do modelo da empresa</span></div>
+          </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="secao secao-alt" id="como" aria-labelledby="t-como">
-      <div class="largura">
-        <p class="sobretitulo" data-revelar>Método</p>
-        <h2 id="t-como" data-revelar>Como eu trabalho</h2>
-        <ol class="passos">
-          <li data-revelar><span>1</span><h3>Medir</h3><p>Antes de programar: quanto tempo a tarefa leva hoje e quantas vezes por mês acontece?</p></li>
-          <li data-revelar><span>2</span><h3>Construir</h3><p>Testando os casos que costumam quebrar: arquivo corrompido, nome fora do padrão, papel escaneado de lado.</p></li>
-          <li data-revelar><span>3</span><h3>Entregar</h3><p>Algo que a pessoa abre com dois cliques e usa sem precisar de mim.</p></li>
-          <li data-revelar><span>4</span><h3>Registrar</h3><p>O antes e o depois em números, sempre pelo lado conservador.</p></li>
+  <section class="section" id="metodo" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="metodo-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="metodo-h">Como eu trabalho</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>Medir</h3>
+            <p>Antes de programar: quanto tempo a tarefa leva hoje e quantas vezes por mês ela acontece.</p>
+            <figure class="mo-pc__visual"><img src="img/painel-visao-geral.webp" alt="Indicadores do ano no Relatório Mensal SSO" width="1200" height="806"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Construir</h3>
+            <p>Testando o que costuma quebrar: arquivo corrompido, nome fora do padrão, papel escaneado de lado.</p>
+            <figure class="mo-pc__visual"><img src="img/v7-explorar.webp" alt="Busca de arquivos no Explorar SEG" width="1200" height="750"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Entregar</h3>
+            <p>Algo que a pessoa abre com dois cliques e usa sem precisar de mim.</p>
+            <figure class="mo-pc__visual"><img src="img/ferramenta-juntar.webp" alt="A ferramenta Juntar do Relatório Mensal SSO" width="1200" height="806"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Registrar</h3>
+            <p>O antes e o depois em números, sempre pelo lado conservador.</p>
+            <figure class="mo-pc__visual"><img src="img/v7-plano.webp" alt="Previsto contra realizado no Plano de Ação" width="1200" height="750"></figure>
+          </li>
         </ol>
       </div>
-    </section>
-
-    <section class="secao" id="sobre" aria-labelledby="t-sobre">
-      <div class="largura sobre-grade">
-        <div class="sobre-texto" data-revelar>
-          <p class="sobretitulo" data-revelar>Sobre</p>
-          <h2 id="t-sobre" data-revelar>Quem sou</h2>
-          <p>Sou o Arthur, Jovem Aprendiz na Segurança do Trabalho da Copa Energia, no Centro Operativo de Cascavel (PR). Percebi que boa parte do dia ia em relatório montado à mão e em planilha difícil de manter, e comecei a resolver isso com programação.</p>
-          <p>Hoje a técnica de segurança e o almoxarifado usam as ferramentas que construí no dia a dia, e o trabalho foi apresentado à gerência do Centro Operativo. Cursei dois semestres de Engenharia de Software e quero seguir na área de automação e dados.</p>
-        </div>
-        <div class="ferramentas" data-revelar>
-          <h3>Ferramentas</h3>
-          <ul class="tags tags-grandes">
-            <li>Python</li><li>pandas</li><li>openpyxl</li><li>JavaScript</li><li>HTML e CSS</li><li>OCR (Tesseract)</li><li>Playwright</li><li>Git</li><li>Excel</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="contato" id="contato" aria-labelledby="t-contato">
-      <div class="largura contato-caixa" data-revelar>
-        <h2 id="t-contato">Bora conversar?</h2>
-        <p>Se você tem uma rotina que toma horas da equipe, eu quero ouvir.</p>
-        <div class="acoes">
-          <a class="botao" href="mailto:arthurtureck@gmail.com">arthurtureck@gmail.com</a>
-          <a class="botao botao-fantasma" href="https://www.linkedin.com/in/arthur-tureck-86b317287/" rel="noopener">LinkedIn</a>
-          <a class="botao botao-fantasma" href="https://github.com/ArthurTureck" rel="noopener">GitHub</a>
-          <a class="botao botao-fantasma" href="assets/Curriculo-Arthur-Tureck.pdf" download>Currículo (PDF)</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="rodape">
-    <div class="largura">
-      <p>Os números vêm do uso real no trabalho, com estimativas conservadoras. Os projetos públicos, as imagens e os testes usam dados fictícios.</p>
-      <p>Site e ferramentas feitos com apoio de IA (Claude). Eu defino o problema, testo e reviso cada versão.</p>
-      <p>© <span id="ano">2026</span> Arthur Tureck</p>
+      <div class="mo-pc__visuals frame"></div>
     </div>
-  </footer>
+  </section>
+
+  <section class="section" id="sobre" style="--hm: 2" aria-labelledby="sobre-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6 stack-5">
+        <div class="section-head">
+          <h2 id="sobre-h">Quem faz</h2>
+          <p>Jovem Aprendiz na Segurança do Trabalho da Copa Energia, no Centro Operativo de Cascavel (PR). Boa parte do dia ia em relatório montado à mão, e comecei a resolver isso com programação. O trabalho já foi apresentado à gerência do Centro Operativo.</p>
+          <p>Cursei dois semestres de Engenharia de Software e quero seguir em automação e dados.</p>
+        </div>
+        <h3>Fora do código</h3>
+        <ul class="rows">
+          <li><span class="rows__name">Quadros de roteiro</span><p class="t-small muted">Duplas da lança e da balança, aprovados pela chefia</p></li>
+          <li><span class="rows__name">Crachá da brigada</span><p class="t-small muted">O modelo que desenhei virou o oficial da unidade</p></li>
+          <li><span class="rows__name">Pet Coffee, ESPRO</span><p class="t-small muted">Painel da empresa fictícia do curso: <a class="link" href="https://petcoffee.arthurtureck.dev.br/">abrir o painel</a></p></li>
+        </ul>
+      </div>
+      <div class="span-6 start-7 stack-4">
+        <div class="panel mock mock--avatar"><img src="avatar.svg" alt="Avatar do Arthur" width="160" height="160" loading="lazy"></div>
+        <h3>Ferramentas</h3>
+        <ul class="rows">
+          <li><span class="rows__name">Python</span><p class="t-small muted">pandas, openpyxl, leitura de PDF</p></li>
+          <li><span class="rows__name">JavaScript</span><p class="t-small muted">pdf-lib, pdf.js, SheetJS, Tesseract.js</p></li>
+          <li><span class="rows__name">Testes</span><p class="t-small muted">Playwright, sempre com dados fictícios</p></li>
+          <li><span class="rows__name">Também</span><p class="t-small muted">Git, Excel, design de quadros e crachás</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Tem uma rotina que toma horas da equipe?</h2><p class="t-lead">Me conta qual é. Respondo pelo e-mail ou pelo LinkedIn.</p></div>
+        <a class="btn btn--primary" href="mailto:arthurtureck@gmail.com">Mandar um e-mail<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">Tureck</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark mark--initial" aria-hidden="true">A</span>Arthur Tureck</a>
+          <p class="footer__lede">Automação para Segurança do Trabalho.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Projetos</h3><ul><li><a href="#relatorio">Relatório SSO</a></li><li><a href="#python">Python</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Módulos</h3><ul><li><a href="#modulos">Todos</a></li><li><a href="demo/relatorio-mensal-sso.html?demo">Demonstração</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Método</h3><ul><li><a href="#metodo">Como trabalho</a></li><li><a href="#relatorio">Números</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Sobre</h3><ul><li><a href="#sobre">Quem faz</a></li><li><a href="https://www.linkedin.com/in/arthur-tureck-86b317287/" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/ArthurTureck" rel="noopener">GitHub</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Arthur Tureck</span>
+        <span>Imagens e testes com dados fictícios. Feito com apoio de IA (Claude); eu defino, testo e reviso.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
 </body>
 </html>
